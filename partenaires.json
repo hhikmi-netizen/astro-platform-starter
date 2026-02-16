@@ -1,0 +1,11 @@
+[
+  {"name": "Le Barbier de Maarif", "category": "Barbershop", "city": "Casablanca", "rating": 4.8, "reviews": 127, "image": "barbier-maarif.jpg"},
+  {"name": "Beauty Center Nour", "category": "Salon de beauté", "city": "Rabat", "rating": 4.5, "reviews": 89, "image": "beauty-nour.jpg"},
+  {"name": "Coiffure Élégance", "category": "Barbershop", "city": "Tanger", "rating": 4.9, "reviews": 156, "image": "coiffure-elegance.jpg"},
+  {"name": "Restaurant Le Palmier", "category": "Restaurant", "city": "Tanger", "rating": 4.7, "reviews": 203, "image": "restaurant-palmier.jpg"},
+  {"name": "Spa Zen Oasis", "category": "SPA", "city": "Marrakech", "rating": 4.6, "reviews": 95, "image": "spa-zen.jpg"},
+  {"name": "La Table de Fès", "category": "Restaurant", "city": "Fès", "rating": 4.8, "reviews": 178, "image": "table-fes.jpg"},
+  {"name": "Salon Rose Dorée", "category": "Salon de beauté", "city": "Casablanca", "rating": 4.4, "reviews": 67, "image": "salon-rose.jpg"},
+  {"name": "Barber House", "category": "Barbershop", "city": "Rabat", "rating": 4.7, "reviews": 112, "image": "barber-house.jpg"},
+  {"name": "Riad Spa Luxury", "category": "SPA", "city": "Marrakech", "rating": 4.9, "reviews": 145, "image": "riad-spa.jpg"}
+]
