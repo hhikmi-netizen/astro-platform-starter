@@ -1,0 +1,22 @@
+---
+import '../styles/globals.css';
+import '../styles/mag.css';
+import '@fontsource-variable/inter/wght.css';
+import interWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import MAGApp from '../components/mag/MAGApp';
+---
+
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <title>MonAutoGestion - Gerez votre auto-entreprise simplement</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content="MonAutoGestion remplace vos 10 outils par une seule app intelligente. Facturation, CRM, comptabilite, juridique — tout en un." />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="preload" as="font" type="font/woff2" href={interWoff2} crossorigin />
+    </head>
+    <body class="antialiased">
+        <MAGApp client:load />
+    </body>
+</html>
