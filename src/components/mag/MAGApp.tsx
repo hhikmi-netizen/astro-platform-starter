@@ -5,6 +5,11 @@ import QuoteSection from './QuoteSection';
 import Dashboard from './Dashboard';
 import ValueProposition from './ValueProposition';
 import PartnersSection from './PartnersSection';
+import RadioMAG from './RadioMAG';
+import PricingSection from './PricingSection';
+import MayaChat from './MayaChat';
+import CTASection from './CTASection';
+import InspirationQuote from './InspirationQuote';
 import ContactForm from './ContactForm';
 
 export default function MAGApp() {
@@ -15,8 +20,13 @@ export default function MAGApp() {
             <AppShowcase />
             <QuoteSection />
             <Dashboard />
+            <RadioMAG />
             <ValueProposition />
+            <PricingSection />
+            <MayaChat />
             <PartnersSection />
+            <CTASection />
+            <InspirationQuote />
             <ContactForm />
 
             {/* Footer */}
