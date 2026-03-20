@@ -1,13 +1,18 @@
 ---
 import Logo from '../components/Logo.astro';
+import { getGitHubUser } from '../utils/github';
 
 const navItems = [
-    { linkText: 'Home', href: '/' },
+    { linkText: 'Accueil', href: '/' },
     { linkText: 'Revalidation', href: '/revalidation' },
     { linkText: 'Image CDN', href: '/image-cdn' },
     { linkText: 'Edge Function', href: '/edge' },
-    { linkText: 'Blobs', href: '/blobs' }
+    { linkText: 'Blobs', href: '/blobs' },
+    { linkText: 'GitHub', href: '/github' }
 ];
+
+const token = Astro.cookies.get('github_token')?.value;
+const user = token ? await getGitHubUser(token) : null;
 ---
 
 <nav class="flex flex-wrap items-center gap-4 pt-6 pb-16 sm:pt-12 sm:pb-24">
@@ -27,4 +32,17 @@ const navItems = [
             </ul>
         )
     }
+    <div class="ml-auto">
+        {user ? (
+            <div class="flex items-center gap-3">
+                <a href="/github" class="flex items-center gap-2">
+                    <img src={user.avatar_url} alt={user.login} class="w-8 h-8 rounded-full" />
+                    <span class="text-sm">{user.login}</span>
+                </a>
+                <a href="/api/auth/logout" class="text-sm opacity-70 hover:opacity-100">Déconnexion</a>
+            </div>
+        ) : (
+            <a href="/api/auth/login" class="btn">Se connecter avec GitHub</a>
+        )}
+    </div>
 </nav>

@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContextAlert from '../components/ContextAlert.astro';
+import Markdown from '../components/Markdown.astro';
+import { getGitHubUser } from '../utils/github';
+
+export const prerender = false;
+
+const token = Astro.cookies.get('github_token')?.value;
+const user = token ? await getGitHubUser(token) : null;
+
+const explainer = `
+GitHub OAuth vous permet d'authentifier les utilisateurs via leur compte GitHub.
+Ce starter utilise le [flux d'autorisation OAuth](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps) de GitHub pour obtenir un jeton d'accès, puis interroge l'[API GitHub](https://docs.github.com/en/rest/users) pour récupérer les informations du profil.
+
+Pour configurer cette fonctionnalité, créez une [application OAuth GitHub](https://github.com/settings/developers) et définissez les variables d'environnement \`GITHUB_CLIENT_ID\` et \`GITHUB_CLIENT_SECRET\`.
+`;
+---
+
+<Layout title="Connexion GitHub">
+    <ContextAlert class="mb-8" />
+    <h1 class="mb-10">Connexion GitHub</h1>
+    <Markdown content={explainer} class="mb-10" />
+
+    {user ? (
+        <div class="rounded-lg border border-white/20 p-6 max-w-md">
+            <div class="flex items-center gap-4 mb-6">
+                <img src={user.avatar_url} alt={user.login} class="w-16 h-16 rounded-full" />
+                <div>
+                    <h2 class="text-xl font-bold">{user.name || user.login}</h2>
+                    <a href={user.html_url} class="text-sm opacity-70 hover:opacity-100" target="_blank" rel="noopener">
+                        @{user.login}
+                    </a>
+                </div>
+            </div>
+            {user.bio && <p class="mb-4 opacity-80">{user.bio}</p>}
+            <div class="flex gap-6 mb-6 text-sm">
+                <span><strong>{user.public_repos}</strong> dépôts</span>
+                <span><strong>{user.followers}</strong> abonnés</span>
+                <span><strong>{user.following}</strong> abonnements</span>
+            </div>
+            <a href="/api/auth/logout" class="btn">Se déconnecter</a>
+        </div>
+    ) : (
+        <div>
+            <p class="mb-6">Connectez-vous avec votre compte GitHub pour voir vos informations de profil.</p>
+            <a href="/api/auth/login" class="btn btn-lg sm:min-w-64">Se connecter avec GitHub</a>
+        </div>
+    )}
+</Layout>
